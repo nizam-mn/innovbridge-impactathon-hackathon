@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+.label {
+  @apply block mb-1 text-sm font-medium text-gray-700;
+}
+
+.helper {
+  @apply mt-1 text-xs text-gray-500;
+}
+
+.input {
+  @apply w-full rounded-lg border border-gray-300 px-3 py-2
+         focus:outline-none focus:ring-2 focus:ring-blue-500
+         focus:border-blue-500;
+}
+
+.btn-primary {
+  @apply rounded-lg bg-blue-600 text-white font-semibold
+         hover:bg-blue-700 transition;
+}
+
+/* @layer components { */
+  /* ---------- HEADER ---------- */
+  .app-header {
+    @apply sticky top-0 z-50 bg-white border-b border-gray-200
+           flex items-center justify-between
+           px-10 py-5;
+  }
+
+  .logo {
+    @apply flex items-center gap-2 text-xl font-bold;
+  }
+
+  .logo img {
+    @apply w-8 h-8;
+  }
+
+  .nav-links a {
+    @apply mx-3 text-base font-medium text-black
+           transition hover:text-blue-600;
+  }
+
+  .signup-btn {
+    @apply px-6 py-2.5 rounded-lg bg-blue-600 text-white
+           font-bold text-sm transition hover:bg-blue-700;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    @apply flex items-center justify-center
+           px-14 h-[calc(100vh-80px)]
+           bg-gradient-to-b from-blue-50 to-white;
+  }
+
+  .hero-inner {
+    @apply flex items-center justify-between
+           max-w-5xl w-full;
+  }
+
+  .hero-content {
+    @apply w-1/2;
+  }
+
+  .hero-title {
+    @apply text-5xl font-bold leading-tight mb-6;
+  }
+
+  .hero-text {
+    @apply text-base text-gray-700 max-w-md mb-8;
+  }
+
+  .cta {
+    @apply inline-block bg-blue-600 text-white
+           px-6 py-2 rounded-full font-bold
+           transition hover:bg-blue-700;
+  }
+
+  /* ---------- FEATURES ---------- */
+  .features-section {
+    @apply bg-gray-50 border-t border-gray-100 py-8;
+  }
+
+  .features {
+    @apply flex flex-wrap justify-center gap-12 px-5;
+  }
+
+  .feature-item {
+    @apply max-w-[220px] text-center flex flex-col items-center;
+  }
+
+  .feature-title {
+    @apply text-lg font-bold text-gray-700 mb-2;
+  }
+
+  .feature-description {
+    @apply text-sm text-gray-500 leading-relaxed;
+  }
+
+  /* ---------- BUTTONS ---------- */
+  .primary-btn {
+    @apply bg-blue-600 text-white font-bold
+           px-4 py-3 rounded-lg
+           flex items-center gap-2
+           transition hover:bg-blue-700;
+  }
+
+  .join-btn {
+    @apply bg-blue-600 text-white font-bold
+           px-4 py-2 rounded-lg
+           transition hover:bg-blue-700;
+  }
+
+  /* ---------- CARDS ---------- */
+  .card {
+    @apply bg-white border border-gray-200 rounded-xl
+           p-5 transition;
+  }
+
+  .card-hover {
+    @apply hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  /* ---------- FOOTER ---------- */
+  .footer {
+    @apply bg-gray-100 pt-16 pb-5;
+  }
+
+  .footer-container {
+    @apply grid gap-10 w-[85%] mx-auto
+           grid-cols-1 md:grid-cols-4;
+  }
+
+  .footer-title {
+    @apply text-lg font-semibold mb-4 text-gray-900;
+  }
+
+  .footer-link {
+    @apply text-gray-600 transition hover:text-blue-600;
+  }
+/* } */
+
+@layer utilities {
+  .fade-up {
+    @apply opacity-0 translate-y-10;
+  }
+
+  .fade-up.show {
+    animation: fadeInUp 0.6s ease-out forwards;
+  }
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes upDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.hero-image {
+  animation: upDown 3s ease-in-out infinite;
+}
+
